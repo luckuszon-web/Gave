@@ -301,24 +301,13 @@
       '<div><span>Lucas</span><span class="pill">Checket ind</span></div></div>' +
       '<p class="help">Destinationen vises, når check-in er gennemført.</p>' +
       '<button class="btn" id="go">Start check-in for Celina</button>';
-    document.getElementById('go').onclick = security1;
-  }
-
-  function security1(){
-    step(2);
-    pwForm({
-      idx: 1, title: 'Sikkerhedskontrol 1 af 2', autoPass: true,
-      text: 'Af sikkerhedsmæssige årsager skal vi bekræfte din identitet. Hvem rejser du med?',
-      label: 'Svar', btn: 'Bekræft', errText: 'Svaret kunne ikke bekræftes.', okText: 'Identitet bekræftet',
-      hint: 'Han har bygget denne side.',
-      next: security2
-    });
+    document.getElementById('go').onclick = security2;
   }
 
   function security2(){
     step(2);
     pwForm({
-      idx: 2, title: 'Sikkerhedskontrol 2 af 2', autoPass: true, caps: true,
+      idx: 2, title: 'Sikkerhedskontrol', autoPass: true, caps: true,
       text: 'Myndighederne kræver dit pasnummer før afrejse.',
       label: 'Pasnummer', ph: 'F.eks. AB1234', btn: 'Bekræft', errText: 'Pasnummeret er ikke gyldigt.', okText: 'Pas godkendt',
       hint: 'Du har fået et pas sammen med dit boardingpas. Nummeret står øverst på siden med dit billede.',
