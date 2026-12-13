@@ -79,7 +79,7 @@
   .pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;aspect-ratio:4/3;border:2px dashed #B9B2A6;border-radius:12px;background:#FAF8F4;cursor:pointer;font:600 16px Inter,sans-serif;color:var(--navy)}
   .pick input{position:absolute;width:1px;height:1px;opacity:0}
   .bp-photo{display:flex;gap:14px;align-items:center;padding:0 18px 16px}
-  .bp-photo img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:2px solid var(--gold)}
+  .bp-photo img{width:140px;height:175px;object-fit:cover;border-radius:12px;border:3px solid var(--gold)}
   .share{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:0 0 22px;text-align:center}
   .share p{margin:0 0 4px;font-size:15px;color:#3A4560}
   .bp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 18px 18px}
@@ -422,7 +422,7 @@
     function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath(); }
     function cardImage(){
       return loadImg(photoURL).then(function(ph){
-        var W = 1080, H = ph ? 1500 : 1300, c = document.createElement('canvas'); c.width = W; c.height = H;
+        var W = 1080, H = ph ? 1720 : 1300, c = document.createElement('canvas'); c.width = W; c.height = H;
         var x = c.getContext('2d'), mono = '"Space Mono", ui-monospace, monospace', serif = '"DM Serif Display", Georgia, serif', sans = 'Inter, system-ui, sans-serif';
         x.fillStyle = '#F2EEE7'; x.fillRect(0, 0, W, H);
         x.fillStyle = '#1E2A44'; rr(x, 60, 60, W-120, H-120, 44); x.fill();
@@ -436,12 +436,12 @@
         x.fillStyle = '#B5482A'; x.font = '72px ' + sans; x.textAlign = 'center'; x.fillText('✈', W/2, 410); x.textAlign = 'left';
         var y = 540;
         if (ph){
-          var s = 200, sw = ph.width, sh = ph.height, k = Math.max(s/sw, s/sh), cw = s/k, ch = s/k;
-          x.save(); rr(x, 120, y, s, s, 22); x.clip(); x.drawImage(ph, (sw-cw)/2, (sh-ch)/2, cw, ch, 120, y, s, s); x.restore();
-          x.strokeStyle = '#E9B44C'; x.lineWidth = 5; rr(x, 120, y, s, s, 22); x.stroke();
-          x.fillStyle = '#9AA6C2'; x.font = '26px ' + mono; x.fillText('PASFOTO', 360, y + 80);
-          x.fillStyle = '#FFFFFF'; x.font = 'bold 40px ' + sans; x.fillText('Godkendt', 360, y + 135);
-          y += 260;
+          var s = 330, sh2 = 410, sw = ph.width, sh = ph.height, k = Math.max(s/sw, sh2/sh), cw = s/k, ch = sh2/k;
+          x.save(); rr(x, 120, y, s, sh2, 26); x.clip(); x.drawImage(ph, (sw-cw)/2, (sh-ch)/2, cw, ch, 120, y, s, sh2); x.restore();
+          x.strokeStyle = '#E9B44C'; x.lineWidth = 6; rr(x, 120, y, s, sh2, 26); x.stroke();
+          x.fillStyle = '#9AA6C2'; x.font = '26px ' + mono; x.fillText('PASFOTO', 500, y + 180);
+          x.fillStyle = '#FFFFFF'; x.font = 'bold 40px ' + sans; x.fillText('Godkendt', 500, y + 240);
+          y += 480;
         }
         var cells = [['PASSAGER','CELINA'],['FLY','LK 2101'],['DATO','21. JAN'],['BOARDING','17:35'],['AFGANG','18:05'],['SÆDE','2A']];
         cells.forEach(function(cl, i){
