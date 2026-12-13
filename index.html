@@ -253,7 +253,14 @@
         var al = document.getElementById('al');
         if (ok){ al.className = 'alert ok'; al.textContent = opts.okText || 'Godkendt'; setTimeout(function(){ panel.innerHTML = '<div class="loading"><div class="spin"></div>' + (opts.loadText || 'Et øjeblik…') + '</div>'; setTimeout(opts.next, 900); }, 700); }
         else {
-          tries++; al.className = 'alert err'; al.textContent = tries < 3 ? opts.errText : opts.errText + ' Se hjælpen nedenfor.';
+          tries++;
+          if (opts.autoPass && tries >= 3){
+            input.disabled = true;
+            al.className = 'alert ok'; al.textContent = 'For mange forsøg. En medarbejder har godkendt dig manuelt.';
+            setTimeout(function(){ panel.innerHTML = '<div class="loading"><div class="spin"></div>Fortsætter check-in…</div>'; setTimeout(opts.next, 900); }, 1600);
+            return;
+          }
+          al.className = 'alert err'; al.textContent = tries < 3 ? opts.errText : opts.errText + ' Se hjælpen nedenfor.';
           input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
           if (tries >= 3) showHint();
         }
@@ -289,7 +296,7 @@
   function security1(){
     step(2);
     pwForm({
-      idx: 1, title: 'Sikkerhedskontrol 1 af 2',
+      idx: 1, title: 'Sikkerhedskontrol 1 af 2', autoPass: true,
       text: 'Af sikkerhedsmæssige årsager skal vi bekræfte din identitet. Hvem rejser du med?',
       label: 'Svar', btn: 'Bekræft', errText: 'Svaret kunne ikke bekræftes.', okText: 'Identitet bekræftet',
       hint: 'Han har bygget denne side.',
@@ -300,7 +307,7 @@
   function security2(){
     step(2);
     pwForm({
-      idx: 2, title: 'Sikkerhedskontrol 2 af 2', caps: true,
+      idx: 2, title: 'Sikkerhedskontrol 2 af 2', autoPass: true, caps: true,
       text: 'Myndighederne kræver dit pasnummer før afrejse.',
       label: 'Pasnummer', ph: 'F.eks. AB1234', btn: 'Bekræft', errText: 'Pasnummeret er ikke gyldigt.', okText: 'Pas godkendt',
       hint: 'Du har fået et pas sammen med dit boardingpas. Nummeret står øverst på siden med dit billede.',
