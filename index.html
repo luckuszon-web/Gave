@@ -408,33 +408,85 @@
     step(4);
     panel.innerHTML = new TextDecoder().decode(Uint8Array.from(atob(B), function(c){ return c.charCodeAt(0); }));
 
-    var bp = panel.querySelector('.bp-route');
-    if (photoURL && bp){
+    function addPhotoToCard(){
+      var old = panel.querySelector('.bp-photo'); if (old) old.remove();
+      var route = panel.querySelector('.bp-route');
+      if (!photoURL || !route) return;
       var d = document.createElement('div'); d.className = 'bp-photo';
       d.innerHTML = '<img src="' + photoURL + '" alt="Pasfoto"><div><span class="bp-lbl">PASFOTO</span><br><span style="font-weight:700">Godkendt</span></div>';
-      bp.parentNode.insertBefore(d, bp.nextSibling);
+      route.parentNode.insertBefore(d, route.nextSibling);
     }
-    var sh = document.createElement('div'); sh.className = 'share';
-    sh.innerHTML = photoBlob
-      ? '<p>Send dit pasfoto til Lucas, så han kan se, at du har checket ind.</p><button class="btn" id="send">Send billedet til Lucas</button><p id="sendmsg" style="margin-top:10px"></p>'
-      : '<p>Fortæl Lucas, at du har checket ind.</p><button class="btn" id="send">Send besked til Lucas</button><p id="sendmsg" style="margin-top:10px"></p>';
-    panel.querySelector('.bp').insertAdjacentElement('afterend', sh);
-    document.getElementById('send').onclick = function(){
-      var text = 'Checket ind ✈️';
-      var msg = document.getElementById('sendmsg');
-      var data = { text: text };
-      if (photoBlob){
-        var file = new File([photoBlob], 'pasfoto.jpg', { type: 'image/jpeg' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) data = { files: [file], text: text };
-        else {
-          var a = document.createElement('a'); a.href = photoURL; a.download = 'pasfoto.jpg'; document.body.appendChild(a); a.click(); a.remove();
-          msg.textContent = 'Billedet er gemt på din telefon. Send det til Lucas, som du plejer.';
-          return;
+    addPhotoToCard();
+
+    function loadImg(src){ return new Promise(function(res){ var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; }); }
+    function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath(); }
+    function cardImage(){
+      return loadImg(photoURL).then(function(ph){
+        var W = 1080, H = ph ? 1500 : 1300, c = document.createElement('canvas'); c.width = W; c.height = H;
+        var x = c.getContext('2d'), mono = '"Space Mono", ui-monospace, monospace', serif = '"DM Serif Display", Georgia, serif', sans = 'Inter, system-ui, sans-serif';
+        x.fillStyle = '#F2EEE7'; x.fillRect(0, 0, W, H);
+        x.fillStyle = '#1E2A44'; rr(x, 60, 60, W-120, H-120, 44); x.fill();
+        x.fillStyle = '#FFFFFF'; x.font = '56px ' + serif; x.fillText('Lukes Airways', 120, 180);
+        x.fillStyle = '#E9B44C'; x.font = 'bold 28px ' + mono; x.textAlign = 'right'; x.fillText('BOARDINGKORT', W-120, 172); x.textAlign = 'left';
+        x.strokeStyle = '#46557A'; x.setLineDash([10, 10]); x.lineWidth = 2; x.beginPath(); x.moveTo(120, 230); x.lineTo(W-120, 230); x.stroke(); x.setLineDash([]);
+        x.fillStyle = '#9AA6C2'; x.font = '26px ' + mono; x.fillText('FRA', 120, 300); x.textAlign = 'right'; x.fillText('TIL', W-120, 300); x.textAlign = 'left';
+        x.fillStyle = '#FFFFFF'; x.font = 'bold 120px ' + mono; x.fillText('CPH', 120, 420);
+        x.fillStyle = '#E9B44C'; x.textAlign = 'right'; x.fillText('FCO', W-120, 420);
+        x.fillStyle = '#C9D1E3'; x.font = '32px ' + sans; x.fillText('Rom', W-120, 470); x.textAlign = 'left'; x.fillText('København', 120, 470);
+        x.fillStyle = '#B5482A'; x.font = '72px ' + sans; x.textAlign = 'center'; x.fillText('✈', W/2, 410); x.textAlign = 'left';
+        var y = 540;
+        if (ph){
+          var s = 200, sw = ph.width, sh = ph.height, k = Math.max(s/sw, s/sh), cw = s/k, ch = s/k;
+          x.save(); rr(x, 120, y, s, s, 22); x.clip(); x.drawImage(ph, (sw-cw)/2, (sh-ch)/2, cw, ch, 120, y, s, s); x.restore();
+          x.strokeStyle = '#E9B44C'; x.lineWidth = 5; rr(x, 120, y, s, s, 22); x.stroke();
+          x.fillStyle = '#9AA6C2'; x.font = '26px ' + mono; x.fillText('PASFOTO', 360, y + 80);
+          x.fillStyle = '#FFFFFF'; x.font = 'bold 40px ' + sans; x.fillText('Godkendt', 360, y + 135);
+          y += 260;
         }
-      }
-      if (navigator.share) navigator.share(data).then(function(){ msg.textContent = 'Sendt ✓'; }).catch(function(){});
-      else msg.textContent = 'Din telefon kan ikke dele direkte herfra. Tag et skærmbillede og send det til Lucas.';
-    };
+        var cells = [['PASSAGER','CELINA'],['FLY','LK 2101'],['DATO','21. JAN'],['BOARDING','17:35'],['AFGANG','18:05'],['SÆDE','2A']];
+        cells.forEach(function(cl, i){
+          var cx = 120 + (i % 3) * 290, cy = y + Math.floor(i / 3) * 150;
+          x.fillStyle = '#9AA6C2'; x.font = '24px ' + mono; x.fillText(cl[0], cx, cy);
+          x.fillStyle = '#FFFFFF'; x.font = 'bold 44px ' + sans; x.fillText(cl[1], cx, cy + 58);
+        });
+        y += 320;
+        x.fillStyle = '#FFFFFF'; var bx = 120;
+        var pat = [3,1,2,1,1,3,2,1,4,1,2,2,1,3,1,1,2,4,1,2];
+        for (var i = 0; bx < W - 120; i++){ var w = pat[i % pat.length] * 3; x.fillRect(bx, y, w, 120); bx += w + (pat[(i+7) % pat.length] * 3); }
+        return new Promise(function(res){ c.toBlob(res, 'image/png'); });
+      });
+    }
+
+    var sh = document.createElement('div'); sh.className = 'share';
+    function drawShare(){
+      sh.innerHTML = (photoBlob ? '' :
+          '<p><b>Du mangler et pasfoto.</b> Tag det nu, så det kommer med på dit boardingpas.</p>' +
+          '<label class="btn sec" for="file2" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 4px;cursor:pointer;font:700 17px Inter,system-ui,sans-serif;color:#1E2A44">' +
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E2A44" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Tag pasfoto' +
+          '<input id="file2" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label>') +
+        '<p style="margin-top:12px">Send dit boardingpas til Lucas for at booke din plads.</p>' +
+        '<button class="btn" id="send">Send boardingpas til Lucas</button><p id="sendmsg" style="margin-top:10px"></p>';
+      var f2 = document.getElementById('file2');
+      if (f2) f2.onchange = function(){
+        var f = this.files && this.files[0]; if (!f) return;
+        shrink(f).then(function(b){ photoBlob = b; photoURL = URL.createObjectURL(b); addPhotoToCard(); drawShare(); });
+      };
+      document.getElementById('send').onclick = function(){
+        var msg = document.getElementById('sendmsg'); msg.textContent = 'Klargør boardingpas…';
+        cardImage().then(function(blob){
+          var file = new File([blob], 'boardingpas.png', { type: 'image/png' });
+          var data = { files: [file], text: 'Mit boardingpas ✈️' };
+          if (navigator.canShare && navigator.canShare({ files: [file] })){
+            navigator.share(data).then(function(){ msg.textContent = 'Sendt ✓ Din plads er booket.'; }).catch(function(){ msg.textContent = ''; });
+          } else {
+            var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = 'boardingpas.png'; document.body.appendChild(a); a.click(); a.remove();
+            msg.textContent = 'Boardingpasset er gemt på din telefon. Send det til Lucas, som du plejer.';
+          }
+        });
+      };
+    }
+    panel.querySelector('.bp').insertAdjacentElement('afterend', sh);
+    drawShare();
     var box = document.getElementById('confetti'), cols = ['#B5482A','#E9B44C','#1E2A44','#7FB59C','#F4E6DA'];
     for (var k = 0; k < 90; k++){
       var el = document.createElement('i');
