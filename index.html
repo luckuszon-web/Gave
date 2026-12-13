@@ -111,12 +111,40 @@
   .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
   .confetti i{position:absolute;top:-20px;width:10px;height:14px;opacity:.9;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+  .util{background:#141C2F;color:#AEB8CF;font-size:12px}
+  .util div{max-width:640px;margin:0 auto;padding:6px 18px;display:flex;justify-content:flex-end;gap:16px;align-items:center}
+  .util span{display:flex;align-items:center;gap:5px}
+  .notice{background:#FFF4DE;border-bottom:1px solid #F2D59A;color:#6B4A0B;font-size:13px}
+  .notice div{max-width:640px;margin:0 auto;padding:9px 18px;display:flex;gap:8px;align-items:flex-start;line-height:1.4}
+  .hero{position:relative;max-width:640px;margin:0 auto;padding:22px 18px 0}
+  .hero-card{background:linear-gradient(120deg,#1E2A44,#2B3A5C);border-radius:16px;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;overflow:hidden;position:relative}
+  .hero-card h2{margin:0;font:400 24px 'DM Serif Display',serif}
+  .hero-card p{margin:4px 0 0;font-size:13px;color:#C9D1E3}
+  .hero-card svg{flex-shrink:0}
+  main{padding-top:16px!important;padding-bottom:20px!important}
+  .info{max-width:640px;margin:0 auto;padding:0 16px 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .info div{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(30,42,68,.08);font-size:13px;line-height:1.4;color:#3A4560}
+  .info b{display:block;color:var(--navy);font-size:14px;margin:6px 0 2px}
+  @media (max-width:520px){.info{grid-template-columns:1fr}.info div{display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:start}.info div svg{grid-row:span 2}.info b{margin:0 0 2px}}
+  .site-foot{background:var(--navy);color:#C9D1E3;margin:36px 0 0;max-width:none;padding:0;text-align:left}
+  .site-foot .cols{max-width:640px;margin:0 auto;padding:28px 18px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;font-size:14px}
+  .site-foot h4{margin:0 0 10px;color:#fff;font-size:14px}
+  .site-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .site-foot a{color:#C9D1E3;text-decoration:none}
+  .site-foot a:hover{color:#fff;text-decoration:underline}
+  .site-foot .bottom{max-width:640px;margin:0 auto;padding:16px 18px 26px;border-top:1px solid #33425F;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:#8E9AB6}
+  .soc{display:flex;gap:12px}
+  @media (max-width:520px){.site-foot .cols{grid-template-columns:1fr 1fr}}
+  .loading{display:flex;flex-direction:column;align-items:center;gap:14px;padding:40px 0;color:var(--muted);font-size:15px}
+  .spin{width:38px;height:38px;border-radius:50%;border:4px solid #E3DED4;border-top-color:var(--terra);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
   footer{max-width:640px;margin:0 auto;padding:0 18px 30px;font-size:12px;color:var(--muted);text-align:center}
   @media (max-width:420px){.nav{display:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="util"><div><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#AEB8CF" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Dansk</span><span>DKK</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#AEB8CF" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Lukes Airways Plus</span></div></div>
 <header>
   <div class="hbar">
     <div class="brand">
@@ -127,8 +155,26 @@
   </div>
   <div class="steps"><ol id="steps"><li>Log ind</li><li>Rejse</li><li>Sikkerhed</li><li>Sæde</li><li>Boardingkort</li></ol></div>
 </header>
+<div class="notice" role="note"><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5A0B" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span><b>Rejseinformation:</b> Husk dit pas. Check-in lukker 45 minutter før afgang.</span></div></div>
+<div class="hero"><div class="hero-card"><div><h2>Online check-in</h2><p>LK 2101 · København → ??? · Torsdag 21. januar</p></div><svg width="92" height="60" viewBox="0 0 92 60" aria-hidden="true"><path d="M4 50 Q46 6 88 16" fill="none" stroke="#E9B44C" stroke-width="1.5" stroke-dasharray="3 5"/><g transform="translate(70 12) rotate(15)"><path d="M0 0 l14 -4 l3 1 l-9 6 l8 4 l3 -2 l2 1 l-3 4 l-5 0 l-10 -4 l-6 3 l-2 -1 l4 -4 z" fill="#fff"/></g><circle cx="4" cy="50" r="3" fill="#E9B44C"/></svg></div></div>
 <main><section class="panel" id="panel" aria-live="polite"></section></main>
-<footer>Lukes Airways · Kodeordene er krypteret, så kildekoden hjælper ikke.</footer>
+<section class="info" aria-label="Godt at vide">
+  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B5482A" stroke-width="1.8" aria-hidden="true"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V4h6v3M9 20v1M15 20v1"/></svg><b>Håndbagage</b>1 kabinekuffert og 1 lille taske pr. person.</div>
+  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B5482A" stroke-width="1.8" aria-hidden="true"><path d="M8 3h8l-1 5a3 3 0 0 1-6 0z"/><path d="M12 11v9M8 21h8"/></svg><b>Væsker</b>Højst 100 ml pr. beholder i en gennemsigtig pose.</div>
+  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B5482A" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Gate</b>Gaten lukker 20 minutter før afgang.</div>
+</section>
+<footer class="site-foot">
+  <div class="cols">
+    <div><h4>Lukes Airways</h4><ul><li><a href="#">Om os</a></li><li><a href="#">Presse</a></li><li><a href="#">Job</a></li></ul></div>
+    <div><h4>Hjælp</h4><ul><li><a href="#">Kontakt os</a></li><li><a href="#">Bagage</a></li><li><a href="#">Rejsedokumenter</a></li></ul></div>
+    <div><h4>Mine rejser</h4><ul><li><a href="#">Check-in</a></li><li><a href="#">Ændr booking</a></li><li><a href="#">Lukes Airways Plus</a></li></ul></div>
+  </div>
+  <div class="bottom">
+    <span>© 2026 Lukes Airways · København</span>
+    <span class="soc" aria-label="Sociale medier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8E9AB6" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#8E9AB6"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8E9AB6" stroke-width="1.8" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8E9AB6" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></span>
+    <span>Cookies · Privatliv · Kodeordene er krypteret</span>
+  </div>
+</footer>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 
 <script>
@@ -205,7 +251,7 @@
       if (!norm(input.value)) return;
       check(opts.idx, input.value).then(function(ok){
         var al = document.getElementById('al');
-        if (ok){ al.className = 'alert ok'; al.textContent = opts.okText || 'Godkendt'; setTimeout(opts.next, 800); }
+        if (ok){ al.className = 'alert ok'; al.textContent = opts.okText || 'Godkendt'; setTimeout(function(){ panel.innerHTML = '<div class="loading"><div class="spin"></div>' + (opts.loadText || 'Et øjeblik…') + '</div>'; setTimeout(opts.next, 900); }, 700); }
         else {
           tries++; al.className = 'alert err'; al.textContent = tries < 3 ? opts.errText : opts.errText + ' Se hjælpen nedenfor.';
           input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
@@ -218,11 +264,11 @@
   function login(){
     step(0);
     pwForm({
-      idx: 0, title: 'Online check-in', caps: true,
+      idx: 0, title: 'Find din booking', caps: true,
       text: 'Log ind med dit bookingnummer for at checke ind på din rejse. Online check-in er åben nu.',
       label: 'Bookingnummer', ph: 'F.eks. AB1234', help: 'Bookingnummeret står på dit boardingpas.',
       btn: 'Find min booking', errText: 'Vi kan ikke finde en booking med det nummer.',
-      okText: 'Booking fundet. Logger ind…',
+      okText: 'Booking fundet', loadText: 'Henter din booking…',
       hint: 'Kig på dit boardingpas under “Bookingnummer”. To bogstaver og fire tal.',
       next: trip
     });
@@ -334,7 +380,7 @@
       idx: 3, top: flightCard(hiddenDest),
       title: 'Sidste trin: lås destinationen op',
       text: 'Dit boardingkort er klar, men destinationen er låst. Indtast destinationen for at låse op. Jeg blev ikke bygget på én dag, og alle veje siges at føre til mig.',
-      label: 'Destination', btn: 'Hent boardingkort', errText: 'Forkert destination.', okText: 'Destination bekræftet. Udsteder boardingkort…',
+      label: 'Destination', btn: 'Hent boardingkort', errText: 'Forkert destination.', okText: 'Destination bekræftet', loadText: 'Udsteder boardingkort…',
       hint: 'Stav “mor” baglæns.',
       next: reveal
     });
