@@ -37,7 +37,7 @@
   .alert{margin:14px 0 0;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.45;display:none}
   .alert.err{display:block;background:#FBEAE5;color:var(--terra-d);border:1px solid #F0C4B6}
   .alert.ok{display:block;background:#E6F2EC;color:var(--green);border:1px solid #BFDCCB}
-  .hint{margin-top:10px;background:#FFF7E6;border:1px solid #F2D59A;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.45}
+  .hint{margin-top:8px;background:#FFF7E6;border:1px solid #F2D59A;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.45}
   .shake{animation:shake .4s}
   @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
   .flight{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
@@ -241,11 +241,22 @@
       (opts.help ? '<p class="help">' + opts.help + '</p>' : '') +
       '<button class="btn" type="submit">' + opts.btn + '</button></form>' +
       '<div class="alert" id="al" role="alert"></div><div id="hb"></div>' +
-      (opts.hint ? '<button class="link" id="hl" type="button">Brug for hjælp?</button>' : '');
+      (opts.hints ? '<button class="link" id="hl" type="button">Vis hint 1</button>' : (opts.hint ? '<button class="link" id="hl" type="button">Brug for hjælp?</button>' : ''));
     var input = document.getElementById('a'), tries = 0;
     setTimeout(function(){ input.focus(); }, 60);
-    function showHint(){ var hl = document.getElementById('hl'); if (!hl) return; document.getElementById('hb').innerHTML = '<div class="hint">' + opts.hint + '</div>'; hl.remove(); }
-    if (opts.hint) document.getElementById('hl').onclick = showHint;
+    var shown = 0;
+    function showHint(){
+      var hl = document.getElementById('hl'); if (!hl) return;
+      if (opts.hints){
+        if (shown >= opts.hints.length) return;
+        document.getElementById('hb').insertAdjacentHTML('beforeend', '<div class="hint"><b>Hint ' + (shown + 1) + ':</b> ' + opts.hints[shown] + '</div>');
+        shown++;
+        if (shown >= opts.hints.length) hl.remove(); else hl.textContent = 'Vis hint ' + (shown + 1);
+        return;
+      }
+      document.getElementById('hb').innerHTML = '<div class="hint">' + opts.hint + '</div>'; hl.remove();
+    }
+    if (opts.hint || opts.hints) document.getElementById('hl').onclick = showHint;
     document.getElementById('f').onsubmit = function(e){
       e.preventDefault();
       if (!norm(input.value)) return;
@@ -386,9 +397,9 @@
     pwForm({
       idx: 3, top: flightCard(hiddenDest),
       title: 'Sidste trin: lås destinationen op',
-      text: 'Dit boardingkort er klar, men destinationen er låst. Indtast destinationen for at låse op. Jeg blev ikke bygget på én dag, og alle veje siges at føre til mig.',
+      text: 'Dit boardingkort er klar, men destinationen er låst. Indtast destinationen for at låse op.',
       label: 'Destination', btn: 'Hent boardingkort', errText: 'Forkert destination.', okText: 'Destination bekræftet', loadText: 'Udsteder boardingkort…',
-      hint: 'Stav “mor” baglæns.',
+      hints: ['Jeg blev ikke bygget på én dag,', 'og alle veje siges at føre til mig.', 'Stav “mor” baglæns.'],
       next: reveal
     });
   }
